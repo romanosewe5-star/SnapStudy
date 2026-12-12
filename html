@@ -1,0 +1,444 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SnapStudy — Built by ROMANO</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --wa-teal: #008069;
+      --wa-teal-dark: #006653;
+      --wa-teal-light: #00a884;
+      --wa-green: #25d366;
+      --wa-bg: #efeae2;
+      --wa-out: #d9fdd3;
+      --wa-in: #ffffff;
+      --wa-text: #111b21;
+      --wa-sub: #54656f;
+      --wa-border: #e9edef;
+      --gray-bg: #f0f2f5;
+      --danger: #ea0038;
+      --gold: #f59e0b;
+      --gold-soft: #fef3c7;
+      --shadow-sm: 0 1px 2px rgba(11, 20, 26, 0.08);
+      --shadow-md: 0 4px 14px rgba(11, 20, 26, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #d1d7db;
+      color: var(--wa-text);
+      display: flex;
+      justify-content: center;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      height: 100dvh;
+      background-color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 28px rgba(0, 0, 0, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Top Header */
+    .top-header {
+      background-color: var(--wa-teal);
+      color: #ffffff;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 20;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tutor-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      color: #ffffff;
+      position: relative;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      flex-shrink: 0;
+    }
+
+    .online-dot {
+      width: 10px;
+      height: 10px;
+      background-color: #25d366;
+      border: 2px solid var(--wa-teal);
+      border-radius: 50%;
+      position: absolute;
+      bottom: 0;
+      right: 0;
+    }
+
+    .header-meta h1 {
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      line-height: 1.2;
+    }
+
+    .verified-tick {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 15px;
+      height: 15px;
+      background-color: #25d366;
+      color: #ffffff;
+      border-radius: 50%;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .header-meta p {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.88);
+      margin-top: 2px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 12px;
+      background-color: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: none;
+      cursor: pointer;
+    }
+
+    .status-badge.pro {
+      background-color: var(--gold);
+      color: #111b21;
+    }
+
+    .icon-btn {
+      background-color: rgba(255, 255, 255, 0.14);
+      border: none;
+      color: #ffffff;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      background-color: var(--wa-teal);
+      color: rgba(255, 255, 255, 0.78);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-tab {
+      flex: 1;
+      text-align: center;
+      padding: 10px 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .nav-tab.active {
+      color: #ffffff;
+      border-bottom-color: #ffffff;
+    }
+
+    .view-panel {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .view-panel.active {
+      display: flex;
+    }
+
+    /* Subject & Mode Strips */
+    .chip-strip {
+      background-color: var(--gray-bg);
+      padding: 7px 10px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      border-bottom: 1px solid #d1d7db;
+      scrollbar-width: none;
+    }
+
+    .chip-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-pill {
+      white-space: nowrap;
+      padding: 5px 11px;
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid #d1d7db;
+      background-color: #ffffff;
+      color: var(--wa-sub);
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background-color: #e7fce3;
+      border-color: var(--wa-teal-light);
+      color: var(--wa-teal);
+    }
+
+    .pro-mini-tag {
+      background-color: var(--gold);
+      color: #111b21;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 6px;
+      margin-left: 4px;
+    }
+
+    /* Chat Canvas */
+    .chat-feed {
+      flex: 1;
+      background-color: var(--wa-bg);
+      background-image: radial-gradient(#d4cdc3 0.85px, transparent 0.85px), radial-gradient(#d4cdc3 0.85px, #efeae2 0.85px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+      padding: 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sys-banner {
+      align-self: center;
+      background-color: #ffeecd;
+      color: var(--wa-sub);
+      font-size: 11.5px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      text-align: center;
+      max-width: 92%;
+      box-shadow: var(--shadow-sm);
+      line-height: 1.4;
+    }
+
+    .msg-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 86%;
+    }
+
+    .msg-row.incoming { align-self: flex-start; }
+    .msg-row.outgoing { align-self: flex-end; }
+
+    .bubble {
+      padding: 8px 11px 6px;
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 1.45;
+      box-shadow: var(--shadow-sm);
+      word-wrap: break-word;
+    }
+
+    .msg-row.incoming .bubble { background-color: var(--wa-in); border-top-left-radius: 2px; }
+    .msg-row.outgoing .bubble { background-color: var(--wa-out); border-top-right-radius: 2px; }
+
+    .bubble-sender {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--wa-teal);
+      margin-bottom: 3px;
+    }
+
+    .bubble-img {
+      width: 100%;
+      max-height: 230px;
+      object-fit: cover;
+      border-radius: 7px;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .bubble-text { white-space: pre-wrap; }
+
+    .bubble-meta {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      color: var(--wa-sub);
+      margin-top: 4px;
+    }
+
+    .double-ticks { color: #53bdeb; font-weight: 700; }
+
+    .bubble-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px solid var(--wa-border);
+      flex-wrap: wrap;
+    }
+
+    .action-chip {
+      background-color: var(--gray-bg);
+      border: 1px solid #dfe3e8;
+      color: var(--wa-text);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+
+    .staged-bar {
+      display: none;
+      background-color: #e9edef;
+      padding: 8px 12px;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid #d1d7db;
+    }
+
+    .staged-bar.show { display: flex; }
+
+    .composer-bar {
+      background-color: var(--gray-bg);
+      padding: 8px 10px;
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .composer-box {
+      flex: 1;
+      background-color: #ffffff;
+      border-radius: 22px;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .composer-box textarea {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-family: inherit;
+      font-size: 14px;
+      resize: none;
+      max-height: 90px;
+      background: transparent;
+      padding: 3px 0;
+    }
+
+    .media-btn {
+      background: none;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    .send-fab {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: none;
+      background-color: var(--wa-teal-light);
+      color: #ffffff;
+      font-size: 17px;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .send-fab:disabled { background-color: #8696a0; }
+
+    /* Scroll Panels & Cards */
+    .scroll-panel {
+      flex: 1;
+      background-color: var(--gray-bg);
+      padding: 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .white-card {
+      background-color: #ffffff;
+      border-radius: 10px;
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .flex-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-wa {
+      background-color: var(--wa-teal);
+      color: #ffffff;
