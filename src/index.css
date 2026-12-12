@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  html,
+  body {
+    font-family: var(--font-body);
+    background-color: #dadbd3;
+    color: #111b21;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* WhatsApp Wallpaper Presets with subtle study doodle pattern */
+.wallpaper-beige {
+  background-color: #efeae2;
+  background-image:
+    radial-gradient(rgba(17, 27, 33, 0.06) 1.2px, transparent 1.2px),
+    radial-gradient(rgba(0, 128, 105, 0.045) 1px, transparent 1px),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.14) 25%, transparent 25%);
+  background-size: 24px 24px, 24px 24px, 48px 48px;
+  background-position: 0 0, 12px 12px, 0 0;
+}
+
+.wallpaper-mint {
+  background-color: #e3f5ea;
+  background-image:
+    radial-gradient(rgba(0, 128, 105, 0.09) 1.2px, transparent 1.2px),
+    radial-gradient(rgba(17, 27, 33, 0.04) 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-position: 0 0, 11px 11px;
+}
+
+.wallpaper-gray {
+  background-color: #eceef1;
+  background-image:
+    radial-gradient(rgba(17, 27, 33, 0.06) 1.2px, transparent 1.2px),
+    radial-gradient(rgba(24, 119, 242, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+
+/* Authentic WhatsApp message bubble tails */
+.wa-bubble-in {
+  position: relative;
+  border-top-left-radius: 0px !important;
+}
+.wa-bubble-in::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -8px;
+  width: 0;
+  height: 0;
+  border-top: 8px solid #ffffff;
+  border-left: 8px solid transparent;
+}
+
+.wa-bubble-out {
+  position: relative;
+  border-top-right-radius: 0px !important;
+}
+.wa-bubble-out::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -8px;
+  width: 0;
+  height: 0;
+  border-top: 8px solid #d9fdd3;
+  border-right: 8px solid transparent;
+}
+
+/* Subtle messenger scrollbar */
+.study-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.study-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.study-scroll::-webkit-scrollbar-thumb {
+  background: rgba(17, 27, 33, 0.18);
+  border-radius: 9999px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Animated three-dot typing indicator */
+@keyframes typingBounce {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.typing-dot-1 {
+  animation: typingBounce 1.2s infinite ease-in-out 0ms;
+}
+.typing-dot-2 {
+  animation: typingBounce 1.2s infinite ease-in-out 180ms;
+}
+.typing-dot-3 {
+  animation: typingBounce 1.2s infinite ease-in-out 360ms;
+}
+
+/* 3D Flashcard flip helpers */
+.flashcard-perspective {
+  perspective: 1200px;
+}
+
+.flashcard-inner {
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.flashcard-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flashcard-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flashcard-face-back {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flashcard-inner {
+    transition: none;
+  }
+  .typing-dot-1,
+  .typing-dot-2,
+  .typing-dot-3 {
+    animation: none;
+    opacity: 0.8;
+  }
+}
